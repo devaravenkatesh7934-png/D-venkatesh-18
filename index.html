@@ -1,0 +1,79 @@
+class Movie:
+    def __init__(self, title, director, year, genre):
+        self.title = title
+        self.director = director
+        self.year = year
+        self.genre = genre
+
+    def __str__(self):
+        return f"'{self.title}' by {self.director} ({self.year}) | Genre: {self.genre}"
+
+class MovieManager:
+    def __init__(self):
+        self.movies = []
+
+    def add_movie(self, title, director, year, genre):
+        movie = Movie(title, director, year, genre)
+        self.movies.append(movie)
+        print(f"\nSuccess: '{title}' added to the system.")
+
+    def view_movies(self):
+        if not self.movies:
+            print("\nThe movie list is currently empty.")
+        else:
+            print("\n--- Movie Catalogue ---")
+            for index, movie in enumerate(self.movies, start=1):
+                print(f"{index}. {movie}")
+
+    def search_movie(self, title):
+        found_movies = [m for m in self.movies if title.lower() in m.title.lower()]
+        if found_movies:
+            print("\n--- Search Results ---")
+            for movie in found_movies:
+                print(movie)
+        else:
+            print("\nNo movies found matching that title.")
+
+    def delete_movie(self, title):
+        for movie in self.movies:
+            if movie.title.lower() == title.lower():
+                self.movies.remove(movie)
+                print(f"\nSuccess: '{title}' has been removed.")
+                return
+        print("\nMovie not found.")
+
+# CLI Interface
+def main():
+    manager = MovieManager()
+    while True:
+        print("\n=== MOVIE MANAGEMENT ===")
+        print("1. Add a Movie")
+        print("2. View All Movies")
+        print("3. Search for a Movie")
+        print("4. Delete a Movie")
+        print("5. Exit")
+        
+        choice = input("\nEnter your choice (1-5): ")
+        
+        if choice == '1':
+            title = input("Enter title: ")
+            director = input("Enter director: ")
+            year = input("Enter year: ")
+            genre = input("Enter genre: ")
+            manager.add_movie(title, director, year, genre)
+        elif choice == '2':
+            manager.view_movies()
+        elif choice == '3':
+            title = input("Enter title to search: ")
+            manager.search_movie(title)
+        elif choice == '4':
+            title = input("Enter title to delete: ")
+            manager.delete_movie(title)
+        elif choice == '5':
+            print("\nExiting system. Goodbye!")
+            break
+        else:
+            print("\nInvalid choice. Please enter a number between 1 and 5.")
+
+if __name__ == "__main__":
+    main()
